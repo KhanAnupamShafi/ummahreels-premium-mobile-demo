@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>UmmahReels · mobile theme studio</title>
+<link rel="icon" type="image/png" href="ummahreels-emblem.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300..800&family=Playfair+Display:wght@400..900&display=swap" />
@@ -32,14 +33,14 @@
        The editor rewrites these inline on .phone; values are hex because the
        brief asks for hex fields + native colour pickers. ─── */
 .phone{
-  --background:#17191a;  --foreground:#f3f0e9;
-  --card:#1f2325;        --elevated:#2a2f31;
-  --primary:#e8b44c;     --primary-foreground:#15201c;
-  --secondary:#0e3c2f;   --secondary-foreground:#f3f0e9;
-  --accent:#58a08a;      --muted-foreground:#9aa6a1;
-  --border:#333b3d;      --input:#232829;
-  --destructive:#d2544a; --success:#4fae7b;
-  --nav-bg:#141718;      --nav-active:#f3f0e9;  --nav-inactive:#7f8a86;
+  --background:#161617;  --foreground:#f5f0e6;
+  --card:#1f1f21;        --elevated:#29292c;
+  --primary:#e5c158;     --primary-foreground:#1a1509;
+  --secondary:#2a2418;   --secondary-foreground:#f5f0e6;
+  --accent:#f0d9a4;      --muted-foreground:#a29d92;
+  --border:#302f2d;      --input:#1b1b1d;
+  --destructive:#e0614f; --success:#5bb08a;
+  --nav-bg:#1a1a1b;      --nav-active:#f5f0e6;  --nav-inactive:#7c7a76;
 
   --font-head:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Charter,Georgia,serif;
   --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
@@ -50,6 +51,9 @@
   --border-w:1px; --shadow-a:0.34; --card-gap:11px; --pad:18px; --icon:23px;
   --nav-h:84px; --nav-label:block;
   --text-gap:10px; /* space between an image and the text under it */
+  --glow:0.18;      /* ambient radial light behind every screen, 0 = off */
+  --scrim:#161617;  /* dark fade under copy on artwork; derived from background */
+  --media-mix:100%; /* how much --primary survives when set on artwork */
 }
 
 *,*::before,*::after{box-sizing:border-box;}
@@ -77,7 +81,7 @@ input,select{font:inherit; color:inherit;}
 }
 .rail-head{display:flex; align-items:center; gap:10px; padding:16px 16px 14px;
   border-bottom:1px solid var(--s-line); flex:0 0 auto;}
-.rail-head img{width:30px; height:30px; border-radius:9px; flex:0 0 auto;}
+.rail-head img{width:auto; height:30px; flex:0 0 auto;}
 .rail-head b{font-size:14px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap;}
 .rail-head span{display:block; font-family:var(--s-mono); font-size:9px; letter-spacing:0.14em;
   text-transform:uppercase; color:var(--s-dim-2); margin-top:1px;}
@@ -230,9 +234,28 @@ dialog::backdrop{background:rgba(0,0,0,.6);}
   font-family:var(--font-body); font-weight:var(--w-body); letter-spacing:var(--ls);
   font-size:calc(15px * var(--fs)); line-height:1.5;
   border:1px solid var(--border);
-  box-shadow:0 50px 100px -40px var(--hw-ink), 0 0 0 10px var(--hw-bezel), 0 0 0 11px var(--hw-ring);
+  box-shadow:0 50px 100px -40px var(--hw-ink), 0 0 0 10px var(--hw-bezel), 0 0 0 11px var(--hw-ring),
+    0 0 110px -10px color-mix(in srgb, var(--primary) min(100%, calc(var(--glow) * 78%)), transparent);
   transition:background .25s ease, color .25s ease;
 }
+/* ambient light: one tall gold wash from the crown of the screen that falls
+   through bronze and warm charcoal into the background, with faint mid and
+   bottom lifts. Built from --primary, --secondary and --background, so any preset carries
+   it; --glow scales it (0.18 default = 26% gold at the crown). */
+.phone::before{content:''; position:absolute; inset:0; pointer-events:none;
+  --g-gold:color-mix(in srgb, var(--primary) 90%, var(--hw-ink));
+  --g-bronze:color-mix(in srgb, var(--primary) 70%, var(--hw-ink));
+  --g-warm:color-mix(in srgb, var(--background) 50%, var(--secondary));
+  background:
+    radial-gradient(135% 88% at 50% 6%,
+      color-mix(in srgb, var(--g-gold) min(100%, calc(var(--glow) * 144%)), transparent) 0%,
+      color-mix(in srgb, var(--g-bronze) min(100%, calc(var(--glow) * 72%)), transparent) 34%,
+      color-mix(in srgb, var(--g-warm) min(100%, calc(var(--glow) * 305%)), transparent) 68%,
+      var(--background) 100%),
+    radial-gradient(110% 65% at 50% 58%,
+      color-mix(in srgb, var(--g-gold) min(100%, calc(var(--glow) * 33%)), transparent) 0%, transparent 72%),
+    radial-gradient(120% 55% at 50% 96%,
+      color-mix(in srgb, var(--g-bronze) min(100%, calc(var(--glow) * 39%)), transparent) 0%, transparent 75%);}
 .phone h1,.phone h2,.phone h3,.phone h4{
   font-family:var(--font-head); font-weight:var(--w-head);
   letter-spacing:calc(var(--ls) - 0.012em); line-height:1.16;}
@@ -262,17 +285,27 @@ dialog::backdrop{background:rgba(0,0,0,.6);}
 /* bottom navigation */
 .bnav{position:absolute; left:0; right:0; bottom:0; z-index:8; height:var(--nav-h);
   display:grid; grid-auto-flow:column; grid-auto-columns:1fr; align-items:start;
-  padding-top:9px; background:var(--nav-bg);
-  border-top:var(--border-w) solid var(--border);
+  padding:8px 8px 0; background:color-mix(in srgb, var(--nav-bg) 90%, transparent);
+  -webkit-backdrop-filter:blur(40px) saturate(1.3); backdrop-filter:blur(40px) saturate(1.3);
+  border-top:1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
   transition:background .25s ease, height .2s ease;}
 .bnav button{display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:5px; min-height:46px; color:var(--nav-inactive); transition:color .16s ease;}
+  gap:4px; min-height:46px; padding:4px 0; color:var(--nav-inactive); transition:color .16s ease;}
+.bnav button svg{transition:transform .12s ease;}
+.bnav button:active svg{transform:scale(.9);}
 .bnav svg{width:var(--icon); height:var(--icon); stroke-width:1.6;}
 .bnav span{display:var(--nav-label); font-family:var(--font-mono);
-  font-size:calc(9.5px * var(--fs)); letter-spacing:0.09em; text-transform:uppercase;}
-.bnav button:hover{color:var(--foreground);}
+  font-size:calc(9px * var(--fs)); letter-spacing:0.12em; text-transform:uppercase; font-weight:500;}
+.bnav button:hover{color:color-mix(in srgb, var(--nav-active) 80%, transparent);}
+.bnav button[aria-selected="true"] span{font-weight:600;}
 .bnav button[aria-selected="true"]{color:var(--nav-active);}
 .bnav button[aria-selected="true"] svg{stroke-width:2.1;}
+/* active marker: a small glowing gold dot under the label; space is
+   reserved on every tab so nothing shifts when the selection moves */
+.bnav button::after{content:''; width:4px; height:4px; border-radius:50%;
+  background:transparent; transition:background .16s ease, box-shadow .16s ease;}
+.phone:not([data-icons="pill"]) .bnav button[aria-selected="true"]::after{
+  background:var(--primary); box-shadow:0 0 8px var(--primary);}
 .phone[data-icons="pill"] .bnav button[aria-selected="true"] svg{
   background:var(--nav-active); color:var(--nav-bg);
   padding:4px 13px; border-radius:999px; box-sizing:content-box;}
@@ -290,6 +323,66 @@ dialog::backdrop{background:rgba(0,0,0,.6);}
   border-radius:var(--radius-btn); color:var(--foreground); transition:background .15s ease;}
 .iconbtn svg{width:calc(var(--icon) - 3px); height:calc(var(--icon) - 3px); stroke-width:1.7;}
 .iconbtn:hover{background:var(--elevated);}
+.ahead .iconbtn{position:relative; width:36px; height:36px; border-radius:999px;
+  border:1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+  background:color-mix(in srgb, var(--foreground) 4%, transparent);}
+.ahead .iconbtn:hover{background:color-mix(in srgb, var(--foreground) 10%, transparent);}
+.ahead .iconbtn svg{width:17px; height:17px; stroke-width:2;}
+.ahead .tools{gap:10px;}
+.ahead .dot{position:absolute; top:7px; right:7px; width:6px; height:6px; border-radius:50%;
+  background:var(--primary); box-shadow:0 0 0 2px var(--background);}
+/* home brand bar: round logo + wordmark over the tagline, as in the brand lockup */
+.brandbar{padding-top:4px; padding-bottom:12px !important;}
+.brand{display:flex; align-items:center; gap:11px; min-width:0;}
+.brandmark{width:46px; height:46px; flex:0 0 auto; border-radius:50%; object-fit:cover;
+  box-shadow:0 0 0 1.5px color-mix(in srgb, var(--primary) 55%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--foreground) 6%, transparent),
+    0 6px 16px -6px rgba(0,0,0,.6), 0 0 20px -4px color-mix(in srgb, var(--primary) 40%, transparent);
+  transition:width .25s ease, height .25s ease;}
+.brandtext{display:flex; flex-direction:column; min-width:0;}
+.wordmark{font-family:var(--font-head); font-weight:var(--w-head);
+  font-size:calc(25px * var(--fs)); line-height:1.02; letter-spacing:-0.01em;
+  color:var(--foreground); white-space:nowrap;}
+.wordmark b{font-weight:inherit;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--primary) 55%, var(--on-media)), var(--primary) 60%,
+    color-mix(in srgb, var(--primary) 80%, var(--hw-ink)));
+  -webkit-background-clip:text; background-clip:text; color:transparent;}
+.tagline{margin-top:3px; font-size:calc(11.5px * var(--fs)); font-weight:500; letter-spacing:0.02em;
+  color:var(--primary); white-space:nowrap; max-height:18px; overflow:hidden;
+  transition:max-height .25s ease, opacity .2s ease, margin .25s ease;}
+.brandbar .tools{gap:10px; align-items:center;}
+.brandbar .iconbtn{width:42px; height:42px;}
+.brandbar .iconbtn svg{width:19px; height:19px;}
+/* pinned: the lockup tightens to logo + wordmark */
+.stickhead.scrolled .tagline{max-height:0; margin-top:0; opacity:0;}
+.stickhead.scrolled .brandmark{width:38px; height:38px;}
+.ahead .namerow{display:flex; align-items:center; gap:8px; margin-top:3px;}
+.ahead .namerow h2{margin-top:0;}
+.qbadge{padding:2px 6px; border-radius:4px; font-family:var(--font-mono); font-size:calc(9px * var(--fs));
+  font-weight:600; letter-spacing:0.08em; color:color-mix(in srgb, var(--primary) 60%, var(--foreground));
+  background:color-mix(in srgb, var(--primary) 15%, transparent);
+  border:1px solid color-mix(in srgb, var(--primary) 25%, transparent);}
+/* home header stays pinned; transparent over the glow, frosted once scrolled */
+.stickhead{position:sticky; top:0; z-index:5;
+  border-bottom:1px solid transparent;
+  transition:background .3s ease, border-color .3s ease, -webkit-backdrop-filter .3s ease, backdrop-filter .3s ease;}
+.stickhead.scrolled{background:color-mix(in srgb, var(--background) 82%, transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2); backdrop-filter:blur(18px) saturate(1.2);
+  border-bottom-color:color-mix(in srgb, var(--foreground) 6%, transparent);
+  box-shadow:0 10px 30px -18px rgba(0,0,0,calc(var(--shadow-a) + 0.3));}
+.stickhead .ahead{padding-bottom:10px;}
+.pills{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px var(--pad) 12px;
+  -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+  mask-image:linear-gradient(90deg, #000 calc(100% - 44px), transparent);}
+.pills::-webkit-scrollbar{height:0;}
+.pills button{flex:0 0 auto; padding:6px 14px; border-radius:999px; font-size:calc(11.5px * var(--fs));
+  font-weight:500; color:color-mix(in srgb, var(--foreground) 75%, transparent);
+  background:color-mix(in srgb, var(--foreground) 5%, transparent);
+  border:1px solid color-mix(in srgb, var(--foreground) 7%, transparent);
+  transition:background .15s ease, color .15s ease;}
+.pills button:hover{color:var(--foreground);}
+.pills button[aria-pressed="true"]{background:var(--foreground); color:var(--background); border-color:var(--foreground);}
+#s-home .ahead .k{color:var(--primary);}
 
 /* section heading sits on the page gutter; the track below runs edge to edge */
 .srow{display:flex; align-items:baseline; justify-content:space-between; gap:12px;
@@ -297,7 +390,7 @@ dialog::backdrop{background:rgba(0,0,0,.6);}
 .srow h3{font-size:calc(18px * var(--fs));}
 .srow .more{display:inline-flex; align-items:center; gap:5px; min-height:32px;
   font-family:var(--font-mono); font-size:calc(10px * var(--fs));
-  letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-foreground);
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--primary);
   background:none; transition:color .15s ease;}
 .srow .more::after{content:'\2192'; transition:transform .15s ease;}
 .srow .more:hover{color:var(--foreground);}
@@ -355,8 +448,16 @@ dialog::backdrop{background:rgba(0,0,0,.6);}
   border:var(--border-w) solid transparent; font-size:calc(14px * var(--fs)); font-weight:600;
   transition:background .16s ease, border-color .16s ease, color .16s ease, filter .16s ease;}
 .btn svg{width:17px; height:17px;}
-.btn.primary{background:var(--primary); color:var(--primary-foreground); border-color:var(--primary);
-  box-shadow:0 12px 26px -16px rgba(0,0,0,var(--shadow-a));}
+.btn.primary{color:var(--primary-foreground); border-color:transparent;
+  background:linear-gradient(135deg,
+    color-mix(in srgb, var(--primary) 74%, var(--on-media)) 0%, var(--primary) 52%,
+    color-mix(in srgb, var(--primary) 84%, var(--hw-ink)) 100%);
+  box-shadow:inset 0 1px 0 color-mix(in srgb, var(--on-media) 34%, transparent),
+    0 14px 28px -16px color-mix(in srgb, var(--primary) 62%, transparent);}
+.btn.glass{color:var(--on-media); background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);}
+.btn.glass:hover{background:rgba(255,255,255,.2);}
 .btn.primary:hover{filter:brightness(1.1);}
 .btn.solid{background:var(--foreground); color:var(--background); border-color:var(--foreground);}
 .btn.solid:hover{filter:brightness(0.92);}
@@ -412,6 +513,68 @@ dialog::backdrop{background:rgba(0,0,0,.6);}
   font-size:calc(14px * var(--fs));}
 .badge span{display:block; font-family:var(--font-mono); font-size:calc(9.5px * var(--fs));
   letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-foreground); margin-top:1px;}
+
+/* featured title — full-bleed artwork, copy set on a fade into the page */
+.feature{position:relative; margin:4px calc(var(--pad) - 2px) 0; height:400px;
+  border-radius:calc(var(--radius-card) + 12px); overflow:hidden; isolation:isolate;
+  background:var(--scrim);
+  border:1px solid color-mix(in srgb, var(--on-media) 10%, transparent);
+  box-shadow:0 20px 50px rgba(0,0,0,calc(var(--shadow-a) + 0.3));}
+.feature > img{position:absolute; inset:0; width:100%; height:375px; object-fit:cover;
+  object-position:center; transform:scale(1.02);}
+.feature-veil{position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(circle at 75% 22%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 52%),
+    linear-gradient(to top, var(--scrim) 0, var(--scrim) 25px,
+      color-mix(in srgb, var(--scrim) 90%, transparent) 36%, transparent 72%),
+    linear-gradient(to top right, color-mix(in srgb, var(--hw-ink) 55%, transparent), transparent 50%,
+      color-mix(in srgb, var(--primary) 12%, transparent));}
+.feature-top{position:absolute; top:14px; left:14px; right:14px; display:flex;
+  align-items:center; justify-content:space-between;}
+.feature-tag{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px;
+  color:color-mix(in srgb, var(--primary) 60%, var(--on-media));
+  background:color-mix(in srgb, var(--scrim) 65%, transparent);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  border:1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  font-family:var(--font-mono); font-size:calc(9.5px * var(--fs)); font-weight:600;
+  letter-spacing:0.14em; text-transform:uppercase;}
+.feature-tag i{width:6px; height:6px; border-radius:50%; background:var(--primary);
+  animation:shimmer 2.4s ease-in-out infinite;}
+@keyframes shimmer{ 50%{opacity:.45;} }
+.feature-arrows{display:flex; gap:6px;}
+.feature-arrows button{width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+  color:color-mix(in srgb, var(--on-media) 80%, transparent);
+  background:color-mix(in srgb, var(--scrim) 55%, transparent);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  border:1px solid color-mix(in srgb, var(--on-media) 10%, transparent);}
+.feature-arrows svg{width:14px; height:14px; stroke-width:2.2;}
+.feature-body{position:absolute; left:0; right:0; bottom:0; padding:20px; color:var(--on-media);}
+.feature-meta{font-family:var(--font-mono); font-size:calc(9.5px * var(--fs)); font-weight:500;
+  letter-spacing:0.14em; text-transform:uppercase;
+  color:color-mix(in srgb, var(--primary) var(--media-mix), var(--on-media));}
+.feature-body h2{margin-top:6px; font-size:calc(29px * var(--fs)); line-height:1.12;}
+.feature-sub{margin-top:8px; font-family:var(--font-mono); font-size:calc(10.5px * var(--fs));
+  letter-spacing:0.12em; text-transform:uppercase; color:color-mix(in srgb, var(--on-media) 65%, transparent);}
+.feature .hero-cta{margin-top:16px; gap:10px;}
+.feature .btn{min-height:44px; border-radius:var(--radius-btn); font-size:calc(13.5px * var(--fs));}
+.btn.cream{flex:1; border-color:transparent; color:color-mix(in srgb, var(--hw-ink) 92%, var(--primary));
+  background:linear-gradient(90deg,
+    color-mix(in srgb, var(--on-media) 92%, var(--primary)),
+    color-mix(in srgb, var(--on-media) 85%, var(--primary)),
+    color-mix(in srgb, var(--on-media) 62%, var(--primary)));
+  box-shadow:0 8px 24px color-mix(in srgb, var(--primary) 22%, transparent);}
+.btn.cream:hover{filter:brightness(1.05);}
+.btn.cream svg{width:14px; height:14px;}
+.feature .btn.glass{font-weight:500; padding:0 16px;}
+.feature .btn.glass svg{color:color-mix(in srgb, var(--primary) var(--media-mix), var(--on-media)); stroke-width:2.4;}
+.pager{display:flex; justify-content:center; align-items:center; gap:6px; margin-top:16px;}
+.pager i{width:6px; height:6px; border-radius:999px;
+  background:color-mix(in srgb, var(--on-media) 30%, transparent);
+  transition:width .2s ease, background .2s ease;}
+.pager i.on{width:24px; background:var(--primary);}
+.card.promo{border-color:color-mix(in srgb, var(--primary) 30%, var(--border));
+  background:radial-gradient(120% 100% at 100% 0%,
+    color-mix(in srgb, var(--primary) 16%, transparent), transparent 62%), var(--card);}
 
 /* list rows — history, profile, settings */
 .list{margin:0 var(--pad);}
@@ -576,7 +739,9 @@ dialog::backdrop{background:rgba(0,0,0,.6);}
 /* premium */
 #s-premium{padding-bottom:0;}
 /* the crest is an abstract field, so a deliberate centred crop is fine here */
-.crest{position:relative; max-height:240px; overflow:hidden; display:flex; align-items:center;}
+.crest{position:relative; max-height:270px;
+  -webkit-mask-image:linear-gradient(180deg, #000 82%, transparent 100%);
+  mask-image:linear-gradient(180deg, #000 82%, transparent 100%); overflow:hidden; display:flex; align-items:center;}
 .crest > img{width:100%; height:auto;}
 .crest-veil{position:absolute; inset:0;
   background:radial-gradient(54% 54% at 50% 48%, rgba(0,0,0,.52), transparent 72%),
@@ -584,6 +749,10 @@ dialog::backdrop{background:rgba(0,0,0,.6);}
 .crest-in{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
   justify-content:center; gap:8px; text-align:center; padding-top:20px; color:var(--on-media);}
 .crest-in img{width:56px; height:56px; border-radius:17px; border:1px solid rgba(255,255,255,.34);}
+.crest-in img.crest-badge{width:156px; height:156px; border-radius:50%; border:0;
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent),
+    0 18px 40px -12px rgba(0,0,0,.7),
+    0 0 60px -6px color-mix(in srgb, var(--primary) 38%, transparent);}
 .crest-in b{font-family:var(--font-head); font-weight:var(--w-head); font-size:calc(24px * var(--fs));}
 .crest-in span{font-family:var(--font-mono); font-size:calc(10px * var(--fs));
   letter-spacing:0.34em; text-transform:uppercase; padding-left:0.34em; color:rgba(255,255,255,.84);}
@@ -804,12 +973,17 @@ dialog::backdrop{background:rgba(0,0,0,.6);}
   <!-- ═══ A. left rail — application screens ═══ -->
   <aside class="rail" id="rail" data-od-id="rail">
     <div class="rail-head">
-      <img src="logo.png" width="1254" height="1254" alt="UmmahReels app mark" />
+      <a href="brand.html" title="View the full UmmahReels logo" style="display:block; flex:0 0 auto;"><img src="ummahreels-emblem.png" width="538" height="549" alt="UmmahReels logo — open the logo page" /></a>
       <span class="txt"><b>UmmahReels</b><span>Theme studio</span></span>
     </div>
     <div class="rail-scroll">
       <p class="rail-label">Application screens</p>
       <nav id="screenNav" data-od-id="screen-nav"></nav>
+      <p class="rail-label" style="margin-top:14px;">Brand</p>
+      <a class="nav-item" href="brand.html" title="Brand logo" style="text-decoration:none;">
+        <img src="ummahreels-mark-round.png" width="512" height="512" alt="" style="width:17px; height:17px; border-radius:50%; flex:0 0 auto;" />
+        <span>Brand logo</span>
+      </a>
     </div>
   </aside>
 
@@ -838,26 +1012,44 @@ dialog::backdrop{background:rgba(0,0,0,.6);}
 
           <!-- HOME -->
           <section class="app-screen" id="s-home" data-od-id="screen-home">
+            <header class="stickhead" id="homeHead">
             <div class="safe-top"></div>
-            <div class="ahead">
-              <div class="who">
-                <p class="k">Assalamu alaikum</p>
-                <h2>Anupam</h2>
-              </div>
+            <div class="ahead brandbar">
+              <a class="brand" href="#" aria-label="UmmahReels home">
+                <img class="brandmark" src="ummahreels-mark-round.png" width="512" height="512" alt="" />
+                <span class="brandtext">
+                  <span class="wordmark">Ummah<b>Reels</b></span>
+                  <span class="tagline">Faith · Stories · Impact</span>
+                </span>
+              </a>
               <div class="tools">
                 <button class="iconbtn" data-goto="search" aria-label="Search"><svg><use href="#i-search"/></svg></button>
-                <button class="iconbtn" data-goto="history" aria-label="Watch history"><svg><use href="#i-history"/></svg></button>
+                <button class="iconbtn" data-goto="profile" aria-label="Profile"><svg><use href="#i-profile"/></svg></button>
               </div>
             </div>
-            <div class="hero">
-              <img src="image_20261125_165136.jpg" width="1920" height="1280" alt="A tiled Moorish hall with carved stucco arches and a stone fountain, lit from one doorway" />
+            <div class="pills" role="group" aria-label="Filter home">
+              <button aria-pressed="true">All</button><button aria-pressed="false">Documentaries</button><button aria-pressed="false">History &amp; Heritage</button><button aria-pressed="false">Originals</button><button aria-pressed="false">Series</button><button aria-pressed="false">Short Films</button>
             </div>
-            <div class="hero-body">
-              <h2>Light in the Courtyards</h2>
-              <p class="csub">Documentary · 6 parts · new episode Friday</p>
-              <div class="hero-cta">
-                <button class="btn solid" id="heroPlay"><svg id="heroPlayIcon"><use href="#i-play"/></svg><span id="heroPlayLabel">Play Part 1</span></button>
-                <button class="btn quiet"><svg><use href="#i-plus"/></svg>My list</button>
+            </header>
+            <div class="feature" data-od-id="feature">
+              <img src="img/courtyards.jpg" width="1200" height="795" alt="The Taj Mahal framed by a carved red sandstone archway at midday" />
+              <div class="feature-veil" aria-hidden="true"></div>
+              <div class="feature-top">
+                <span class="feature-tag"><i aria-hidden="true"></i>UmmahReels Original</span>
+                <span class="feature-arrows">
+                  <button aria-label="Previous featured title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 19l-7-7 7-7"/></svg></button>
+                  <button aria-label="Next featured title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg></button>
+                </span>
+              </div>
+              <div class="feature-body">
+                <p class="feature-meta">4K HDR · Dolby Atmos</p>
+                <h2>Light in the Courtyards</h2>
+                <p class="feature-sub">Documentary · 6 parts · new episode Friday</p>
+                <div class="hero-cta">
+                  <button class="btn cream" id="heroPlay"><svg id="heroPlayIcon"><use href="#i-play"/></svg><span id="heroPlayLabel">Play Part 1</span></button>
+                  <button class="btn glass"><svg><use href="#i-plus"/></svg>My List</button>
+                </div>
+                <div class="pager" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
               </div>
             </div>
             <div class="srow"><h3>Continue watching</h3><button class="more" data-goto="history">See all</button></div>
@@ -874,7 +1066,7 @@ dialog::backdrop{background:rgba(0,0,0,.6);}
             <div class="carousel" data-size="tall" data-rail="recommend"></div>
             <div class="srow"><h3>Categories</h3></div>
             <div class="chips" data-cats="home"></div>
-            <div class="card" style="margin:calc(var(--pad) + 6px) var(--pad) 0;">
+            <div class="card promo" style="margin:calc(var(--pad) + 6px) var(--pad) 0;">
               <h3 style="font-size:calc(17px * var(--fs));">Watch without interruptions</h3>
               <p style="margin:6px 0 13px; font-size:calc(12.5px * var(--fs)); color:var(--muted-foreground); max-width:30ch;">Premium removes every ad break and unlocks downloads for the journey.</p>
               <button class="btn outline" data-goto="premium">See Premium</button>
@@ -925,8 +1117,8 @@ dialog::backdrop{background:rgba(0,0,0,.6);}
               <img src="asset-7.jpeg" width="1500" height="1060" alt="A ring of gold light scattered across a deep emerald field" />
               <div class="crest-veil" aria-hidden="true"></div>
               <div class="crest-in">
-                <img src="logo.png" width="1254" height="1254" alt="UmmahReels app mark" />
-                <b>UmmahReels</b><span>Premium</span>
+                <img class="crest-badge" src="ummahreels-badge.png" width="640" height="640" alt="UmmahReels — Faith · Stories · Impact" />
+                <span>Premium</span>
               </div>
             </div>
             <div class="pitch">
@@ -1097,7 +1289,17 @@ var IMG = {
   seaMosque:{ s:'image_20261125_165141_1.jpg', w:2736, h:912, a:'A great mosque in silhouette across still water under a crescent moon' },
   vista:    { s:'image_20261126_113321_1.jpg', w:1152, h:2048, a:'A lone rider crosses a desert valley toward a hilltop citadel at sunset' },
   moon:     { s:'image_20261126_113326.jpg',   w:1600, h:1600, a:'A gold crescent of scattered light on a deep emerald field' },
-  masjid:   { s:'image_20261126_113326_1.jpg', w:1600, h:1600, a:'A green and gold mosque with lit domes rising through evening cloud' }
+  masjid:   { s:'image_20261126_113326_1.jpg', w:1600, h:1600, a:'A green and gold mosque with lit domes rising through evening cloud' },
+  /* photographs from Unsplash (free licence), stored locally in img/ */
+  tajArch:  { s:'img/courtyards.jpg',  w:1200, h:795,  a:'The Taj Mahal framed by a carved red sandstone archway at midday' },
+  blueMosque:{ s:'img/bosphorus.jpg',  w:1200, h:1753, a:'The domes and minarets of the Blue Mosque against a violet dawn sky' },
+  galata:   { s:'img/istanbul.jpg',    w:1200, h:800,  a:'Galata Tower rising over the rooftops of Istanbul in warm evening light' },
+  zellige:  { s:'img/zellige.jpg',     w:1200, h:800,  a:'A Moroccan fountain wall of blue zellige tilework under carved plaster arches' },
+  library:  { s:'img/wisdom.jpg',      w:1200, h:704,  a:'Floor-to-ceiling shelves of old leather-bound books' },
+  projector:{ s:'img/behind-reel.jpg', w:1200, h:800,  a:'A vintage film projector throwing a beam of light through haze' },
+  starsea:  { s:'img/astrolabe.jpg',   w:1200, h:779,  a:'A lone sailboat on a still sea reflecting the Milky Way' },
+  taj:      { s:'img/isfahan.jpg',     w:1200, h:800,  a:'The Taj Mahal reflected in its long garden pool between cypress trees' },
+  desert:   { s:'img/sahara.jpg',      w:1200, h:795,  a:'Red sandstone buttes rising from a wide desert plain' }
 };
 var imgTag = function (k, cls) {
   var i = IMG[k];
@@ -1107,7 +1309,7 @@ var imgTag = function (k, cls) {
 /* ══════════ 2. demo catalogue ══════════ */
 var CAT = [
   { id:'qurtuba', t:'Qurtuba: the bridge and the mosque', img:'cordoba', k:'history',    m:'Documentary · 48 min', p:62, left:'28 min left' },
-  { id:'reel',    t:'Originals: behind the reel',         img:'filmstrip',k:'originals',  m:'Original · 31 min',    p:34, left:'12 min left' },
+  { id:'reel',    t:'Originals: behind the reel',         img:'projector',k:'originals',  m:'Original · 31 min',    p:34, left:'12 min left' },
   { id:'ramadan', t:'Nights of Ramadan, part 3',          img:'lanterns',k:'ramadan',    m:'Series · 26 min',      p:81, left:'9 min left'  },
   { id:'hours',   t:'Hours of Light',                     img:'courtyard',k:'originals', m:'4 parts',              p:0,  left:'Not started' },
   { id:'night',   t:'Night of the Crescent',              img:'crescent',k:'ramadan',    m:'Film · 74 min',        p:12, left:'65 min left' },
@@ -1117,7 +1319,14 @@ var CAT = [
   { id:'sea',     t:'Across the Still Water',             img:'seaMosque',k:'ramadan',   m:'Short · 14 min',       p:0,  left:'Not started' },
   { id:'vista',   t:'The Road to the Citadel',           img:'vista',   k:'sirah',      m:'Original · 52 min',    p:0,  left:'Not started' },
   { id:'moon',    t:'Signs of the Month',                img:'moon',    k:'ramadan',    m:'4 parts',              p:23, left:'34 min left' },
-  { id:'masjid',  t:'House of Green and Gold',           img:'masjid',  k:'history',    m:'Documentary · 58 min', p:0,  left:'Not started' }
+  { id:'masjid',  t:'House of Green and Gold',           img:'masjid',  k:'history',    m:'Documentary · 58 min', p:0,  left:'Not started' },
+  { id:'fez',      t:'Carving Zellige by Hand in Fez',    img:'zellige',  k:'history',   m:'Craft · 22 min',       p:55, left:'10 min left' },
+  { id:'bosphorus',t:'Dawn Light on the Bosphorus',       img:'blueMosque',k:'history',  m:'Documentary · 44 min', p:0,  left:'Not started' },
+  { id:'astrolabe',t:'The Andalusian Astrolabe',          img:'starsea',  k:'originals', m:'Film · 96 min',        p:0,  left:'Not started' },
+  { id:'wisdom',   t:'House of Wisdom',                   img:'library',  k:'history',   m:'6 parts',              p:0,  left:'Not started' },
+  { id:'istanbul', t:'Calligraphers of Istanbul',         img:'galata',   k:'history',   m:'Documentary · 51 min', p:0,  left:'Not started' },
+  { id:'taj',      t:'A Tomb of Light',                   img:'taj',      k:'history',   m:'Documentary · 52 min', p:0,  left:'Not started' },
+  { id:'sahara',   t:'Caravans of the Sahara',            img:'desert',   k:'sirah',     m:'5 parts',              p:0,  left:'Not started' }
 ];
 var byId = function (id) { for (var i = 0; i < CAT.length; i++) if (CAT[i].id === id) return CAT[i]; return null; };
 var CATEGORIES = [
@@ -1136,6 +1345,10 @@ var REELS = [
     t:'The courtyard at Fajr',
     d:'Four minutes before the adhan, the first light lands on the mosaic and the whole floor turns to water.',
     tags:['#fajr','#architecture','#stillness'], likes:48700, comments:1200, shares:6800 },
+  { by:'Qurtuba Films', badge:'New', av:'cordoba', dur:'0:39', secs:39, img:'blueMosque',
+    t:'Six minarets at first light',
+    d:'Dawn over Sultanahmet: the domes turn violet, then gold, while the ferries are still tied up below.',
+    tags:['#istanbul','#fajr','#architecture'], likes:39800, comments:940, shares:5200 },
   { by:'Nur Studio', badge:'New', av:'crescent', dur:'1:06', secs:66, img:'crescent',
     t:'How we read the new moon',
     d:'Why the month begins with a sighting and not a calculation \u2014 explained from a beach in Chattogram.',
@@ -1194,40 +1407,20 @@ var DENSITY = { compact:14, cozy:18, comfortable:23 };
 /* ══════════ 4. presets ══════════ */
 function T(c){ return c; }
 var PRESETS = {
-  'default': { label:'Default UmmahReels', desc:'Our signature theme',
-    dark:T({primary:'#e8b44c','primary-foreground':'#15201c',secondary:'#0e3c2f',accent:'#58a08a',background:'#17191a',card:'#1f2325',elevated:'#2a2f31',foreground:'#f3f0e9','muted-foreground':'#9aa6a1',border:'#333b3d',input:'#232829',destructive:'#d2544a',success:'#4fae7b','nav-bg':'#141718','nav-active':'#f3f0e9','nav-inactive':'#7f8a86'}),
-    light:T({primary:'#a8761a','primary-foreground':'#fffaf0',secondary:'#0e3c2f',accent:'#2f6f5b',background:'#f6f3ec',card:'#ffffff',elevated:'#ebe6db',foreground:'#1a1f1d','muted-foreground':'#5f6a66',border:'#ded7c8',input:'#ffffff',destructive:'#b43b32',success:'#2f7d55','nav-bg':'#ffffff','nav-active':'#15201c','nav-inactive':'#8b938f'}) },
-  'midnight': { label:'Midnight Emerald', desc:'Deep and serene',
-    dark:T({primary:'#55c79b','primary-foreground':'#04120e',secondary:'#0b2a22',accent:'#d6b25f',background:'#0a1613',card:'#0f211c',elevated:'#163029',foreground:'#e8f2ec','muted-foreground':'#86a398',border:'#1d3a31',input:'#0d1f1a',destructive:'#e06a5c',success:'#55c79b','nav-bg':'#081310','nav-active':'#e8f2ec','nav-inactive':'#6d8c81'}),
-    light:T({primary:'#0f6b4f','primary-foreground':'#ffffff',secondary:'#d7e8df',accent:'#a8761a',background:'#eef5f1',card:'#ffffff',elevated:'#dfebe4',foreground:'#0a1a15','muted-foreground':'#4e6b60',border:'#cadbd2',input:'#ffffff',destructive:'#b4433a',success:'#0f6b4f','nav-bg':'#ffffff','nav-active':'#0a1a15','nav-inactive':'#7d948a'}) },
+  'default': { label:'Default UmmahReels', desc:'Charcoal and champagne gold', type:{head:'playfair'},
+    dark:T({primary:'#e5c158','primary-foreground':'#1a1509',secondary:'#2a2418',accent:'#f0d9a4',background:'#161617',card:'#1f1f21',elevated:'#29292c',foreground:'#f5f0e6','muted-foreground':'#a29d92',border:'#302f2d',input:'#1b1b1d',destructive:'#e0614f',success:'#5bb08a','nav-bg':'#1a1a1b','nav-active':'#f5f0e6','nav-inactive':'#7c7a76'}),
+    light:T({primary:'#946f22','primary-foreground':'#fffaf0',secondary:'#f1e6cc',accent:'#b8913f',background:'#f7f4ee',card:'#ffffff',elevated:'#eeeae1',foreground:'#1c1b18','muted-foreground':'#6b665c',border:'#e3ddd0',input:'#ffffff',destructive:'#b43b32',success:'#2f7d55','nav-bg':'#ffffff','nav-active':'#1c1b18','nav-inactive':'#8d887d'}) },
   'royal': { label:'Royal Gold', desc:'Rich and elegant', type:{head:'didot'}, appr:{radius:18,shadow:0.46},
     dark:T({primary:'#d4af37','primary-foreground':'#1a1508',secondary:'#3a2d10',accent:'#c08a3e',background:'#121010',card:'#1b1816',elevated:'#262220',foreground:'#f7f1e3','muted-foreground':'#a39a8a',border:'#39332c',input:'#1f1b19',destructive:'#cf5145',success:'#83a95f','nav-bg':'#0e0d0c','nav-active':'#d4af37','nav-inactive':'#8a8174'}),
     light:T({primary:'#8a6a14','primary-foreground':'#fffdf6',secondary:'#f2e6c4',accent:'#a8752b',background:'#faf6ea',card:'#ffffff',elevated:'#f0e9d6',foreground:'#211c12','muted-foreground':'#6b6253',border:'#e2d8bd',input:'#ffffff',destructive:'#a8392f',success:'#5d7a3c','nav-bg':'#ffffff','nav-active':'#8a6a14','nav-inactive':'#918872'}) },
-  'ocean': { label:'Deep Ocean', desc:'Calm and focused', appr:{radius:16},
-    dark:T({primary:'#3fb6c9','primary-foreground':'#04161c',secondary:'#10304a',accent:'#7aa5d6',background:'#0b1420',card:'#111d2c',elevated:'#1a2a3d',foreground:'#e6eef7','muted-foreground':'#8599ad',border:'#22354a',input:'#0f1c2a',destructive:'#e4645c',success:'#48b58a','nav-bg':'#08111b','nav-active':'#e6eef7','nav-inactive':'#6a7f95'}),
-    light:T({primary:'#16708a','primary-foreground':'#ffffff',secondary:'#d6e6f1',accent:'#3a6ea8',background:'#f0f5fa',card:'#ffffff',elevated:'#e0eaf3',foreground:'#0c1b28','muted-foreground':'#4e6578',border:'#cadae6',input:'#ffffff',destructive:'#b24138',success:'#1f7d5e','nav-bg':'#ffffff','nav-active':'#0c1b28','nav-inactive':'#76889a'}) },
-  'ivory': { label:'Warm Ivory', desc:'Clean and minimal', mode:'light', type:{head:'hoefler'}, appr:{shadow:0.16,radius:12},
-    dark:T({primary:'#d9b878','primary-foreground':'#1c1a16',secondary:'#3a3425',accent:'#7fae95',background:'#1c1a16',card:'#262319',elevated:'#332e22',foreground:'#f5f0e4','muted-foreground':'#a39c8a',border:'#3b362a',input:'#221f1a',destructive:'#d2594e',success:'#6faa84','nav-bg':'#171510','nav-active':'#f5f0e4','nav-inactive':'#8b8575'}),
-    light:T({primary:'#1f6b52','primary-foreground':'#ffffff',secondary:'#e8e1cf',accent:'#a8762a',background:'#faf7f0',card:'#ffffff',elevated:'#f0ebdf',foreground:'#231f18','muted-foreground':'#6a6256',border:'#e4ddcc',input:'#ffffff',destructive:'#ac3b31',success:'#1f6b52','nav-bg':'#ffffff','nav-active':'#231f18','nav-inactive':'#918977'}) },
-  'minimal': { label:'Minimal Dark', desc:'Simple and modern', type:{head:'helv'}, appr:{radius:8,shadow:0.1,bw:1},
-    dark:T({primary:'#ededed','primary-foreground':'#141414',secondary:'#272727',accent:'#9c9c9c',background:'#141414',card:'#1c1c1c',elevated:'#272727',foreground:'#ededed','muted-foreground':'#8e8e8e',border:'#2e2e2e',input:'#1a1a1a',destructive:'#e05a52',success:'#5ab67f','nav-bg':'#111111','nav-active':'#ededed','nav-inactive':'#777777'}),
-    light:T({primary:'#171717','primary-foreground':'#ffffff',secondary:'#ededed',accent:'#6b6b6b',background:'#f7f7f7',card:'#ffffff',elevated:'#ededed',foreground:'#171717','muted-foreground':'#666666',border:'#e0e0e0',input:'#ffffff',destructive:'#c33b32',success:'#2f7d55','nav-bg':'#ffffff','nav-active':'#171717','nav-inactive':'#8a8a8a'}) },
-  'desert': { label:'Desert Dusk', desc:'Warm and grounded', type:{head:'georgia'}, appr:{radius:16},
-    dark:T({primary:'#e09a4b','primary-foreground':'#1c1208',secondary:'#4a2f1a',accent:'#c9743a',background:'#1a1512',card:'#241d18',elevated:'#2f2620',foreground:'#f5ece0','muted-foreground':'#a89683',border:'#3a3028',input:'#201a15',destructive:'#d2574a',success:'#8a9e52','nav-bg':'#151110','nav-active':'#f5ece0','nav-inactive':'#8b7b6a'}),
-    light:T({primary:'#a85f1c','primary-foreground':'#fffaf3',secondary:'#f2e2cc',accent:'#8a5a2a',background:'#faf4ec',card:'#ffffff',elevated:'#f0e6d8',foreground:'#241c14','muted-foreground':'#6e6052',border:'#e6d9c6',input:'#ffffff',destructive:'#b03f33',success:'#6a7d3c','nav-bg':'#ffffff','nav-active':'#241c14','nav-inactive':'#94836f'}) },
-  'indigo': { label:'Mihrab Indigo', desc:'Brass on deep blue', appr:{radius:14},
-    dark:T({primary:'#c9a44c','primary-foreground':'#16182a',secondary:'#1e2340',accent:'#7b86d6',background:'#121424',card:'#1a1d33',elevated:'#252945',foreground:'#e9eaf7','muted-foreground':'#9499b8',border:'#2c3152',input:'#171a2c',destructive:'#e0605c',success:'#4caf8a','nav-bg':'#0e1020','nav-active':'#e9eaf7','nav-inactive':'#7a80a6'}),
-    light:T({primary:'#3b3f8f','primary-foreground':'#ffffff',secondary:'#dfe2f2',accent:'#9a7a24',background:'#f3f4fb',card:'#ffffff',elevated:'#e5e7f3',foreground:'#15182b','muted-foreground':'#575d7e',border:'#d5d9ea',input:'#ffffff',destructive:'#b3403a',success:'#1f7a5e','nav-bg':'#ffffff','nav-active':'#15182b','nav-inactive':'#868bab'}) },
-  'olive': { label:'Olive Grove', desc:'Fresh and earthy',
-    dark:T({primary:'#c3d16a','primary-foreground':'#1a1f12',secondary:'#2c3a22',accent:'#8fae7a',background:'#171a14',card:'#1f241b',elevated:'#2a3025',foreground:'#f0f2e6','muted-foreground':'#9ba68e',border:'#333a2c',input:'#1c2018',destructive:'#d4635a',success:'#8fae7a','nav-bg':'#131610','nav-active':'#f0f2e6','nav-inactive':'#7f8a74'}),
-    light:T({primary:'#4f6b2a','primary-foreground':'#ffffff',secondary:'#e2e9d2',accent:'#8a7a2a',background:'#f5f7ee',card:'#ffffff',elevated:'#e8ecdc',foreground:'#1b2015','muted-foreground':'#5e6652',border:'#dbe2ca',input:'#ffffff',destructive:'#ad3f33',success:'#4f6b2a','nav-bg':'#ffffff','nav-active':'#1b2015','nav-inactive':'#8a9279'}) },
-  'pearl': { label:'Pearl', desc:'Bright and quiet', mode:'light', type:{head:'avenir'}, appr:{radius:12,shadow:0.14},
-    dark:T({primary:'#4ec2bd','primary-foreground':'#06201f',secondary:'#1a2b2b',accent:'#8aa0b2',background:'#15181a',card:'#1d2124',elevated:'#282d31',foreground:'#eef1f3','muted-foreground':'#949da5',border:'#2f353a',input:'#191d20',destructive:'#e06258',success:'#4ec2bd','nav-bg':'#111416','nav-active':'#eef1f3','nav-inactive':'#79838c'}),
-    light:T({primary:'#0f7d7d','primary-foreground':'#ffffff',secondary:'#e2ecec',accent:'#5a6b7a',background:'#f7f8f9',card:'#ffffff',elevated:'#eceff1',foreground:'#16191c','muted-foreground':'#5c6670',border:'#dfe3e7',input:'#ffffff',destructive:'#bf3b33',success:'#0f7d7d','nav-bg':'#ffffff','nav-active':'#16191c','nav-inactive':'#8d969f'}) }
+  /* from the obsidian reference: navy-black field, gold-400 accents, alabaster type */
+  'obsidian': { label:'Obsidian', desc:'Gold on navy-black', type:{head:'playfair'}, appr:{radius:14},
+    dark:T({primary:'#e5c158','primary-foreground':'#070a0f',secondary:'#1c283b',accent:'#f3dc99',background:'#090d14',card:'#0e1520',elevated:'#141d2b',foreground:'#f5f3ee','muted-foreground':'#9198a6',border:'#1e2635',input:'#0e1520',destructive:'#e0614f',success:'#5bb08a','nav-bg':'#070a0f','nav-active':'#f5f3ee','nav-inactive':'#73757b'}),
+    light:T({primary:'#946f22','primary-foreground':'#fffaf0',secondary:'#e6e9f0',accent:'#b8913f',background:'#f4f5f8',card:'#ffffff',elevated:'#e9ecf2',foreground:'#0e1520','muted-foreground':'#5a6272',border:'#dde1e9',input:'#ffffff',destructive:'#b43b32',success:'#2f7d55','nav-bg':'#ffffff','nav-active':'#0e1520','nav-inactive':'#8a909b'}) }
 };
 
 var BASE_TYPE = { head:'iowan', body:'system', fs:1, wh:600, wb:400, ls:0 };
-var BASE_APPR = { radius:14, rcard:14, rbtn:12, rinput:12, bw:1, shadow:0.34, gap:11, density:'cozy', icon:23, tgap:10 };
+var BASE_APPR = { radius:14, rcard:14, rbtn:12, rinput:12, bw:1, shadow:0.34, gap:11, density:'cozy', icon:23, tgap:10, glow:0.18 };
 var BASE_NAV  = { labels:true, height:84, icons:'line' };
 
 /* ══════════ 5. state ══════════ */
@@ -1274,6 +1467,10 @@ function apply() {
   var s = phone.style, c = state.colors, t = state.type, a = state.appr, n = state.nav;
   for (var k in c) if (c.hasOwnProperty(k)) s.setProperty('--' + k, c[k]);
   s.setProperty('--secondary-foreground', bestOn(c.secondary, c.foreground, c.background));
+  /* artwork fades into the page in dark themes, into near-black in light ones */
+  s.setProperty('--scrim', lum(c.background) < 0.2 ? c.background : '#161617');
+  /* gold on artwork: a dark light-mode primary is lifted toward white to stay legible */
+  s.setProperty('--media-mix', lum(c.primary) > 0.3 ? '100%' : '55%');
   s.setProperty('--font-head', fontStack(t.head));
   s.setProperty('--font-body', fontStack(t.body));
   s.setProperty('--fs', t.fs);
@@ -1290,6 +1487,7 @@ function apply() {
   s.setProperty('--pad', DENSITY[a.density] + 'px');
   s.setProperty('--icon', a.icon + 'px');
   s.setProperty('--text-gap', a.tgap + 'px');
+  s.setProperty('--glow', a.glow);
   s.setProperty('--nav-h', n.height + 'px');
   s.setProperty('--nav-label', n.labels ? 'block' : 'none');
   phone.setAttribute('data-icons', n.icons);
@@ -1399,6 +1597,7 @@ function buildPanel() {
   al.appendChild(selectRow('Content density', [['compact','Compact'],['cozy','Cozy'],['comfortable','Comfortable']], function () { return state.appr.density; }, function (v) { state.appr.density = v; }));
   al.appendChild(rangeRow('Icon size', 18, 30, 1, function () { return state.appr.icon; }, function (v) { state.appr.icon = v; }, function (v) { return v + 'px'; }));
   al.appendChild(rangeRow('Text spacing', 2, 22, 1, function () { return state.appr.tgap; }, function (v) { state.appr.tgap = v; }, function (v) { return v + 'px'; }));
+  al.appendChild(rangeRow('Ambient glow', 0, 0.4, 0.01, function () { return state.appr.glow; }, function (v) { state.appr.glow = v; }, function (v) { return Math.round(v * 100) + '%'; }));
 
   var nl = $('#navList');
   nl.appendChild(colorRow('nav-bg', 'Navigation background'));
@@ -1410,7 +1609,7 @@ function buildPanel() {
 
   var note = el('p', 'note');
   note.style.padding = '14px 16px 0';
-  note.textContent = 'Demo catalogue — artwork supplied with the project. Titles, counts and pricing are sample values.';
+  note.textContent = 'Demo catalogue — artwork supplied with the project, plus photographs from Unsplash. Titles, counts and pricing are sample values.';
   $('.panel-scroll').appendChild(note);
 }
 
@@ -1451,10 +1650,10 @@ function gridTiles(host, items) {
 
 function buildScreens() {
   /* home */
-  fillRail('continue',  ['qurtuba','reel','ramadan','moon'],       'wide', true);
-  fillRail('trending',  ['hours','night','vista','ride'],          'tall', false);
-  fillRail('recent',    ['masjid','geometry','sea','vault'],       'wide', false);
-  fillRail('recommend', ['vista','hours','moon','masjid','night'], 'tall', false);
+  fillRail('continue',  ['qurtuba','reel','fez','ramadan','moon'],         'wide', true);
+  fillRail('trending',  ['bosphorus','hours','astrolabe','night','vista'], 'tall', false);
+  fillRail('recent',    ['wisdom','istanbul','taj','masjid','geometry'],   'wide', false);
+  fillRail('recommend', ['sahara','ride','bosphorus','moon','hours'],      'tall', false);
   chipBar($('[data-cats="home"]'), CATEGORIES, function (k) { go('explore'); applyExplore(k); }, 'all');
 
   /* reels */
@@ -1499,7 +1698,7 @@ function buildScreens() {
 
   /* explore */
   chipBar($('[data-cats="explore"]'), CATEGORIES, applyExplore, 'all');
-  fillRail('categories', ['vault','moon','masjid','sea'], 'square', false);
+  fillRail('categories', ['fez','wisdom','masjid','sea'], 'square', false);
   $('[data-creators="1"]').innerHTML = CREATORS.map(function (c) {
     return '<button class="who-card">' + imgTag(c.img) + '<b>' + c.n + '</b><small>' + c.s + '</small></button>';
   }).join('');
@@ -1810,6 +2009,19 @@ function wireApp() {
   $('.rmenu-scrim', reelMenu).addEventListener('click', closeReelMenu);
   $$('.lrow', reelMenu).forEach(function (b) { b.addEventListener('click', closeReelMenu); });
 
+  /* home header: frost it once the screen scrolls under it */
+  var homeScr = $('#s-home'), homeHead = $('#homeHead');
+  homeScr.addEventListener('scroll', function () {
+    homeHead.classList.toggle('scrolled', homeScr.scrollTop > 8);
+  }, { passive: true });
+
+  /* home filter pills — visual selection only */
+  $$('.pills button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.pills button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+    });
+  });
+
   /* home hero play/pause */
   var hp = $('#heroPlay'), hl = $('#heroPlayLabel'), hi = $('#heroPlayIcon'), playing = false;
   hp.addEventListener('click', function () {
@@ -1950,7 +2162,11 @@ try {
     if (o && o.t && o.t.colors) {
       /* merge group by group, so tokens added after a theme was saved keep their defaults */
       var d = defaults(o.t.preset && PRESETS[o.t.preset] ? o.t.preset : 'default', o.t.mode === 'light' ? 'light' : (o.t.mode === 'dark' ? 'dark' : null));
-      d.colors = Object.assign(d.colors, o.t.colors);
+      /* a saved, untouched copy of the previous default palette moves to the new one */
+      var oc = o.t.colors, stale = (o.t.preset || 'default') === 'default' &&
+        ((oc.primary === '#e8b44c' && oc.background === '#17191a') || (oc.primary === '#dfb865' && oc.background === '#161617') || (oc['nav-active'] === '#e5c158' && oc.background === '#161617') || (oc.primary === '#a8761a' && oc.background === '#f6f3ec'));
+      if (!stale) d.colors = Object.assign(d.colors, oc);
+      else if (o.t.type && o.t.type.head === 'iowan') delete o.t.type.head;
       d.type = Object.assign(d.type, o.t.type || {});
       d.appr = Object.assign(d.appr, o.t.appr || {});
       d.nav  = Object.assign(d.nav,  o.t.nav  || {});

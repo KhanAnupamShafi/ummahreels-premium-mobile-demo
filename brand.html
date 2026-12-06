@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UmmahReels · Logo</title>
+<link rel="icon" type="image/png" href="ummahreels-emblem.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500&display=swap" />
+<style>
+  :root{
+    --bg:#161617; --fg:#f5f0e6; --muted:#a29d92; --gold:#e5c158; --line:#302f2d;
+    --mono:ui-monospace,'JetBrains Mono','SF Mono',Menlo,monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; min-height:100%;}
+  body{
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    background-color:var(--bg); color:var(--fg);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    /* same warm gold atmosphere as the app */
+    background-image:
+      radial-gradient(135% 88% at 50% 6%, rgba(212,175,55,.26) 0%, rgba(168,120,42,.13) 34%, rgba(38,35,31,.55) 68%, var(--bg) 100%),
+      radial-gradient(110% 65% at 50% 58%, rgba(212,175,55,.06) 0%, transparent 72%),
+      radial-gradient(120% 55% at 50% 96%, rgba(180,130,40,.07) 0%, transparent 75%);
+    background-attachment:fixed;
+  }
+  header{width:100%; max-width:1100px; display:flex; align-items:center; justify-content:space-between;
+    gap:16px; padding:22px 24px;}
+  .k{font-family:var(--mono); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold);}
+  a.back{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:999px;
+    border:1px solid rgba(245,240,230,.1); transition:color .15s ease, border-color .15s ease;}
+  a.back:hover{color:var(--fg); border-color:rgba(245,240,230,.3);}
+
+  main{flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:28px; padding:8px 24px 40px;}
+  figure{margin:0; width:min(78vh, 88vw, 760px);}
+  figure img{display:block; width:100%; height:auto; border-radius:18px;
+    box-shadow:0 40px 90px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(229,193,88,.18),
+      0 0 120px -30px rgba(229,193,88,.35);}
+  .vh{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+  figcaption{margin-top:18px; text-align:center;}
+  figcaption h1{margin:0; font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:28px;
+    letter-spacing:-.01em;}
+  figcaption h1 b{font-weight:inherit; color:var(--gold);}
+  figcaption p{margin:6px 0 0; font-family:var(--mono); font-size:11px; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--muted);}
+
+  .actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
+  .btn{display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:0 18px; border-radius:12px;
+    font-size:13.5px; font-weight:500; text-decoration:none; transition:filter .15s ease, background .15s ease;}
+  .btn.gold{color:#1a1509; background:linear-gradient(135deg,#f0dca0,#e5c158 55%,#c9a84a);}
+  .btn.gold:hover{filter:brightness(1.06);}
+  .btn.ghost{color:var(--fg); background:rgba(245,240,230,.06); border:1px solid rgba(245,240,230,.12);}
+  .btn.ghost:hover{background:rgba(245,240,230,.12);}
+  .btn svg{width:16px; height:16px;}
+  footer{padding:0 24px 24px; font-family:var(--mono); font-size:10.5px; color:#6d6a64; letter-spacing:.06em;}
+</style>
+</head>
+<body>
+  <header>
+    <span class="k">Brand · Logo</span>
+    <a class="back" href="ummahreels-theme-studio.html">← Theme studio</a>
+  </header>
+
+  <main>
+    <h1 class="vh">UmmahReels logo</h1>
+    <figure>
+      <img src="ummahreels-logo.png" width="1024" height="1024"
+           alt="UmmahReels logo: a gold minaret, crescent dome and film-reel letter R with a play symbol on a dark green disc, above the words UmmahReels and Faith · Stories · Impact" />
+    </figure>
+
+    <div class="actions">
+      <a class="btn gold" href="ummahreels-logo.png" download="ummahreels-logo.png">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3.5v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>
+        Download PNG · 1024 × 1024
+      </a>
+      <a class="btn ghost" href="ummahreels-logo.png" target="_blank" rel="noopener">Open full size</a>
+    </div>
+  </main>
+
+  <footer>Original artwork, shown uncropped.</footer>
+</body>
+</html>
