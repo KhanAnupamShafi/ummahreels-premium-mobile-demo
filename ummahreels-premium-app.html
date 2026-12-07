@@ -79,7 +79,7 @@
     backdrop-filter:blur(14px); border-bottom:1px solid var(--border);}
   .topnav-inner{display:flex; align-items:center; justify-content:space-between; padding-block:13px; gap:var(--gap-md);}
   .brandmark{display:flex; align-items:center; gap:11px;}
-  .brandmark img{width:32px; height:32px; border-radius:9px;}
+  .brandmark img{width:auto; height:34px;}
   .brandmark .wordmark{font-family:var(--font-display); font-size:19px; font-weight:600; letter-spacing:-0.01em;}
   .pagefoot{padding-block:var(--gap-xl); color:var(--muted); font-size:13px; border-top:1px solid var(--border);}
   .pagefoot .row-between{flex-wrap:wrap; gap:var(--gap-md); align-items:flex-start;}
@@ -167,7 +167,7 @@
   .app-pad{padding-inline:18px;}
   .app-head{padding:66px 18px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
   .app-head .brand{display:flex; align-items:center; gap:9px;}
-  .app-head .brand img{width:28px; height:28px; border-radius:8px;}
+  .app-head .brand img{width:auto; height:30px;}
   .app-head .brand b{font-family:var(--font-display); font-size:17px; font-weight:600; letter-spacing:-0.01em;}
   .app-head .acts{display:flex; gap:4px;}
   .icon-btn{width:40px; height:40px; display:grid; place-items:center; border-radius:12px;
@@ -324,9 +324,8 @@
                linear-gradient(180deg, color-mix(in oklch, black 46%, transparent) 0 18%, transparent 46%, var(--ink) 100%);}
   .crest-copy{position:absolute; inset:0; display:flex; flex-direction:column;
     align-items:center; justify-content:center; gap:9px; text-align:center; padding-top:22px;}
-  .crest-copy img{width:58px; height:58px; border-radius:17px;
-    border:1px solid color-mix(in oklch, var(--fg) 30%, transparent);
-    box-shadow:0 14px 34px -14px black;}
+  .crest-copy img{width:auto; height:64px; border-radius:0; border:0;
+    filter:drop-shadow(0 12px 18px rgba(0,0,0,.55));}
   .crest-copy b{font-family:var(--font-display); font-size:25px; font-weight:600; letter-spacing:-0.015em;}
   .crest-copy span{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.34em;
     text-transform:uppercase; color:color-mix(in oklch, var(--fg) 78%, var(--muted)); padding-left:0.34em;}
@@ -409,7 +408,7 @@
 <header class="topnav" data-od-id="topnav">
   <div class="container topnav-inner">
     <div class="brandmark">
-      <img src="logo.png" width="1254" height="1254" alt="UmmahReels app mark — gold minaret and film strip on emerald" />
+      <img src="ummahreels-shield.png" width="580" height="712" alt="UmmahReels logo — gold UR in a dome-arch shield" />
       <span class="wordmark">UmmahReels</span>
     </div>
     <span class="meta">FAITH · STORIES · IMPACT</span>
@@ -457,7 +456,7 @@
                   <img src="asset-7.jpeg" width="1500" height="1060" alt="A ring of gold light scattered across a deep emerald field" />
                   <div class="crest-scrim" aria-hidden="true"></div>
                   <div class="crest-copy">
-                    <img src="logo.png" width="1254" height="1254" alt="UmmahReels app mark" />
+                    <img src="ummahreels-shield.png" width="580" height="712" alt="UmmahReels logo" />
                     <b>UmmahReels</b>
                     <span>Premium</span>
                   </div>
@@ -625,7 +624,7 @@
               <div class="screen" id="screen-home" role="tabpanel" aria-label="Home" data-od-id="screen-home">
                 <div class="app-head">
                   <div class="brand">
-                    <img src="logo.png" width="1254" height="1254" alt="UmmahReels app mark" />
+                    <img src="ummahreels-shield.png" width="580" height="712" alt="UmmahReels logo" />
                     <b>UmmahReels</b>
                   </div>
                   <div class="acts">
